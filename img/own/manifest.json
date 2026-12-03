@@ -1,0 +1,52 @@
+{
+ "crew-van-3": {
+  "w": 342,
+  "h": 420,
+  "widths": [
+   342,
+   684
+  ],
+  "source": "facebook/cover-crew-800.jpg",
+  "crop": [
+   458,
+   158,
+   800,
+   578
+  ]
+ },
+ "crew-tab-1": {
+  "w": 162,
+  "h": 435,
+  "widths": [
+   162,
+   324
+  ],
+  "source": "facebook/cover-crew-800.jpg",
+  "crop": [
+   562,
+   165,
+   724,
+   600
+  ]
+ },
+ "crew-van-4": {
+  "w": 300,
+  "h": 199,
+  "widths": [
+   300,
+   600
+  ],
+  "source": "aboutpic1.jpg",
+  "crop": null
+ },
+ "crew-van-7-winter": {
+  "w": 300,
+  "h": 200,
+  "widths": [
+   300,
+   600
+  ],
+  "source": "bi050515-MastersHeatingandAir_300x200.JPG",
+  "crop": null
+ }
+}

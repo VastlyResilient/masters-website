@@ -1,0 +1,516 @@
+/* Masters Heating & Air — rebuilt on the Arix reference (framer21-arix, https://arix.framer.website/).
+   Layout, type, spacing and motion values are the measured Arix values (library dossier + live
+   measurements 2026-11-17, companies/masters-heating-and-air/references/arix-measure/). Only content,
+   media and brand colour change. Documented necessary changes are marked "HVAC:" below. */
+@font-face{font-family:"Inter Display";font-weight:400;font-display:swap;src:url(../fonts/InterDisplay-Regular.woff2) format("woff2")}
+@font-face{font-family:"Inter Display";font-weight:500;font-display:swap;src:url(../fonts/InterDisplay-Medium.woff2) format("woff2")}
+@font-face{font-family:"Inter Display";font-weight:600;font-display:swap;src:url(../fonts/InterDisplay-SemiBold.woff2) format("woff2")}
+@font-face{font-family:"Inter Display";font-weight:700;font-display:swap;src:url(../fonts/InterDisplay-Bold.woff2) format("woff2")}
+:root{
+  /* Arix accent #ff6f00 -> brand accent. Masters' brand is the navy wordmark (#0b087d, sampled from the logo);
+     the accent is that hue lifted so it still reads on the #121212 band. One accent, used where Arix uses orange. */
+  --accent:#ff6f00;
+  --brand:#0b087d;
+  --black:#000;--white:#fff;--surface:#f5f5f5;--dark:#121212;--dark-card:#232323;
+  --muted:rgba(0,0,0,.7);--muted-w:rgba(255,255,255,.7);--line:rgba(0,0,0,.12);--line-w:rgba(255,255,255,.12);
+  --pad:40px;--gap-section:160px;--hdr:130px;--sticky:170px;
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --exp:linear(0 0%, 0.139 2.1%, 0.259 4.3%, 0.394 7.1%, 0.528 10.7%, 0.633 14.3%, 0.728 18.6%, 0.809 23.6%, 0.865 28.6%, 0.919 35.7%, 0.951 42.9%, 0.976 52.9%, 0.990 64.3%, 0.997 78.6%, 1 100%);
+  --spring20:linear(0 0%, 0.062 3.3%, 0.191 6.7%, 0.337 10%, 0.475 13.3%, 0.594 16.7%, 0.713 20.8%, 0.801 25%, 0.864 29.2%, 0.908 33.3%, 0.952 40%, 0.976 46.7%, 0.990 55%, 0.997 66.7%, 0.999 80%, 1 100%);
+}
+.brand-masters{--accent:#4a5dff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--white);color:var(--black);font:400 16px/20px "Inter Display",Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:100%;object-fit:cover}
+picture,.scene{display:block;width:100%;height:100%}
+.scene{position:relative}
+.bcard{position:relative;width:100%;height:100%;overflow:hidden;color:#fff;background:radial-gradient(120% 90% at 85% 10%,#3a3fd9 0%,#1a17a8 38%,#0b087d 70%,#070552 100%)}
+.bcard::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 1px,transparent 1px 14px);pointer-events:none}
+.bcard>b{position:absolute;left:28px;top:22px;font:600 clamp(56px,9vw,120px)/1 "Inter Display";letter-spacing:-.04em}
+.bcard>.bi{position:absolute;left:28px;top:28px;width:clamp(56px,7vw,88px);height:clamp(56px,7vw,88px);opacity:.95}
+.bcard>.bi svg{width:100%;height:100%}
+.bcard>span{position:absolute;left:28px;right:28px;bottom:24px;font:500 17px/22px "Inter Display";color:rgba(255,255,255,.88);max-width:340px}
+.scene>.ill{position:absolute;left:14px;bottom:12px;font:500 13px/15px "Inter Display";letter-spacing:.02em;color:rgba(255,255,255,.92);text-shadow:0 1px 2px rgba(0,0,0,.55),0 0 10px rgba(0,0,0,.35);pointer-events:none}
+button,input,textarea,select{font:inherit;color:inherit}
+h1,h2,h3{font-weight:600}
+h2{font-size:64px;line-height:68px;letter-spacing:-1.28px}
+h3{font-size:26px;line-height:30px;letter-spacing:-.26px}
+.wrap{width:100%;max-width:1440px;margin:0 auto;padding:0 var(--pad)}
+main{display:flex;flex-direction:column;gap:var(--gap-section)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* ---------- header ---------- */
+.hdr{position:fixed;inset:0 0 auto 0;height:var(--hdr);z-index:50;display:flex;align-items:center;
+  background:rgba(255,255,255,0);border-bottom:1px solid rgba(0,0,0,0);
+  transition:background-color .7s var(--exp) 35ms,border-color .7s var(--exp) 35ms}
+.hdr .in{width:100%;max-width:1440px;margin:0 auto;padding:0 var(--pad);display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.hdr .mail{justify-self:start;font-weight:500;color:#fff;transition:color .7s var(--exp) 35ms,opacity .3s}
+.hdr .mail:hover{text-decoration:underline}
+.logo{display:flex;align-items:center;gap:8px;font:700 34px/30px "Inter Display";letter-spacing:-.6px;color:#fff;transition:color .7s var(--exp) 35ms,transform .7s var(--exp) 30ms}
+.logo svg{width:24px;height:28px}
+.logo .mark{display:block;width:138px;height:auto}
+.logo .mark svg{width:100%;height:auto;display:block}
+.hdr .end{justify-self:end;display:flex;gap:10px;align-items:center}
+.burger{width:50px;height:50px;border-radius:50%;background:#fff;border:0;cursor:pointer;position:relative;transition:background-color .7s var(--exp) 35ms}
+.burger i{position:absolute;left:15px;width:20px;height:1.5px;background:#000;transition:transform .4s var(--ease-out),background-color .7s var(--exp) 35ms,width .4s,opacity .2s}
+.burger i:nth-child(1){top:20px}.burger i:nth-child(2){top:24.5px;left:18px;width:17px}.burger i:nth-child(3){top:29px}
+/* HVAC: call button that stays on screen. Same 50px circle as the Arix burger, phone glyph from Lucide. Shown on phones,
+   where Arix hides the header email (the desktop header keeps the number as text in the email slot). */
+.callc{display:grid;width:50px;height:50px;border-radius:50%;background:var(--accent);color:#fff;place-items:center}
+.callc svg{width:20px;height:20px}
+.hdr.solid,.hdr.inner{background:#fff;border-bottom-color:var(--line)}
+.hdr.solid .mail,.hdr.solid .logo,.hdr.inner .mail,.hdr.inner .logo{color:#000}
+.brand-masters .hdr.solid .logo,.brand-masters .hdr.inner .logo{color:var(--brand)}
+.hdr.solid .burger,.hdr.inner .burger{background:#000}.hdr.solid .burger i,.hdr.inner .burger i{background:#fff}
+body.menu-open .hdr{background:transparent;border-color:transparent}
+body.menu-open .hdr .mail{opacity:0}
+body.menu-open .logo{color:#fff;transform:translateX(calc(-50vw + var(--pad) + var(--logo-half,51px)))}
+body.menu-open .hdr .burger{background:#fff}body.menu-open .hdr .burger i{background:#000}
+body.menu-open .hdr.hdr .logo{color:#fff}
+body.menu-open .burger i:nth-child(1){transform:translateY(4.5px) rotate(20deg)}
+body.menu-open .burger i:nth-child(2){opacity:0}
+body.menu-open .burger i:nth-child(3){transform:translateY(-4.5px) rotate(-20deg)}
+.menu{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,0);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:50px;
+  clip-path:inset(0 0 calc(100% - var(--hdr)) 0);visibility:hidden;pointer-events:none;
+  transition:clip-path .7s var(--exp) 30ms,background-color .7s var(--exp) 30ms,visibility 0s .8s}
+body.menu-open .menu{clip-path:inset(0 0 0 0);background:#000;pointer-events:auto;visibility:visible;transition:clip-path .7s var(--exp) 30ms,background-color .7s var(--exp) 30ms,visibility 0s 0s}
+.menu nav{display:flex;flex-direction:column;align-items:center;gap:30px}
+.menu nav a{font:600 64px/68px "Inter Display";letter-spacing:-1.28px}
+.menu .foot{position:absolute;left:var(--pad);right:var(--pad);bottom:40px;display:flex;justify-content:space-between;align-items:center;gap:20px;color:var(--muted-w)}
+.menu .soc{display:flex;gap:10px}.menu .soc span{width:40px;height:40px;border-radius:50%;background:#1a1a1a}
+
+/* ---------- buttons ---------- */
+.btn{color:#000;position:relative;display:inline-flex;align-items:center;gap:15px;padding:8px 10px 8px 25px;height:56px;border-radius:5px;background:#fff;border:1px solid #fff;overflow:hidden;flex:none;isolation:isolate;cursor:pointer}
+.btn.dark{border-color:rgba(0,0,0,.7)}
+.btn .fill{position:absolute;right:8px;top:5px;width:44px;height:44px;border-radius:3px;background:var(--accent);z-index:-1;transition:all .6s var(--spring20)}
+.btn:hover .fill,.btn:focus-visible .fill{right:-1px;top:-1px;width:calc(100% + 2px);height:calc(100% + 2px);border-radius:5px}
+.btn .tx{height:20px;overflow:hidden;font-weight:600;white-space:nowrap}
+.btn .tx span{display:block;transition:transform .6s var(--spring20),color .6s var(--spring20)}
+.btn .tx span+span{margin-top:10px}
+.btn:hover .tx span,.btn:focus-visible .tx span{transform:translateY(-30px);color:#fff}
+.btn .ic{width:40px;height:40px;border-radius:3px;background:var(--accent);display:grid;place-items:center;color:#fff}
+.btn .ic svg{width:20px;height:20px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn .tx i{font-style:normal}.btn .tx .sh{display:none}
+/* contact form submit: full-width black (measured Arix /contact) */
+.btn.block{width:100%;justify-content:center;background:#000;border-color:#000;color:#fff;padding:8px 25px}
+.btn.block .tx span{color:#fff}
+
+/* ---------- tag ---------- */
+.tag{display:flex;align-items:center;gap:10px}
+.tag b{width:20px;height:20px;border-radius:10px;background:var(--line);display:grid;place-items:center;flex:none}
+.tag b::after{content:"";width:8px;height:8px;border-radius:10px;background:var(--accent)}
+.on-dark .tag b,.hero .tag b{background:var(--line-w)}
+.center .tag,.tag.c{justify-content:center}
+
+/* ---------- appear ---------- */
+.js .ap{opacity:0;transform:translateY(50px);transition:opacity .9s var(--ease-out),transform .9s var(--ease-out)}
+.js .ap.in{opacity:1;transform:none}
+
+/* ---------- media slot (preview only: image the company still has to supply) ---------- */
+.slot{position:relative;width:100%;height:100%;background:linear-gradient(160deg,#5b4636 0%,#2a211b 55%,#16120f 100%);overflow:hidden}
+.slot.light{background:linear-gradient(160deg,#efe6da,#d9cbb8)}
+.slot>span{position:absolute;left:16px;bottom:14px;right:16px;font:500 13px/16px "Inter Display";color:rgba(255,255,255,.75);letter-spacing:.01em}
+.slot.light>span{color:rgba(0,0,0,.55)}
+.slot>span::before{content:"Photo needed · ";font-weight:600;color:#ffc68a}
+.slot.light>span::before{color:#9a4b00}
+.gap{display:inline-flex;align-items:center;gap:6px;max-width:100%;border:1px dashed #c76b00;color:#9a4b00;background:#fff6ec;border-radius:4px;padding:1px 6px;font:500 13px/18px "Inter Display";white-space:normal}
+.on-dark .gap,.hero .gap{background:rgba(255,198,138,.12);color:#ffc68a;border-color:#ffc68a}
+
+/* ---------- hero (home) ---------- */
+.hero{position:relative;height:100vh;display:flex;align-items:flex-end;overflow:clip;color:#fff}
+.hero>img,.hero>.scene,.hero>.slot,.hero>.film{position:absolute;inset:0}
+.hero>.scene>.ill{left:auto;right:var(--pad);bottom:auto;top:140px;z-index:3}
+.hero>.slot>span{top:150px;bottom:auto;left:var(--pad);right:auto;color:rgba(255,255,255,.85);font-size:14px;line-height:18px;max-width:520px}
+.hero .gt{position:absolute;inset:0 0 auto 0;height:375px;background:linear-gradient(0deg,#0000,#000c)}
+.hero .gb{position:absolute;inset:auto 0 0 0;height:365px;background:linear-gradient(180deg,#0000,#000)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding:150px var(--pad) 40px;display:flex;flex-direction:column;gap:20px}
+.hero .row{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.hero h1{max-width:780px;font:700 90px/80px "Inter Display";letter-spacing:-.9px;text-transform:uppercase}
+.js .hero h1 .w{display:inline-block;opacity:.001;transform:translateY(10px)}
+.hero h1 .w{display:inline-block}
+/* HVAC: rating + Call/Book side by side in the Arix CTA slot */
+.hero .stars{color:var(--accent)}
+
+/* ---------- section head ---------- */
+.shead{display:flex;flex-direction:column;gap:20px}
+.shead .row{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.shead h2{max-width:952px}
+.shead.center{align-items:center;text-align:center}
+.shead .row .btns{flex:none;flex-wrap:nowrap}
+
+/* ---------- about (home) ---------- */
+.about .wrap{display:flex;flex-direction:column;gap:70px}
+.about .bottom{display:grid;grid-template-columns:408px 1fr 1fr;gap:20px;height:560px}
+.facts{display:flex;flex-direction:column;gap:20px}
+.fact{flex:1;background:var(--surface);border-radius:10px;padding:40px;display:flex;flex-direction:column;justify-content:space-between}
+.fact .n{font:600 64px/68px "Inter Display";letter-spacing:-1.28px}
+.clip{border-radius:10px;overflow:hidden}
+.js .clip{clip-path:inset(100% 0 0 0);transition:clip-path .5s cubic-bezier(0,0,.58,1) .2s}
+.js .clip.d2{transition-delay:.4s}
+.js .clip.in{clip-path:inset(0)}
+
+/* ---------- services (home) ---------- */
+.svc .wrap{display:flex;gap:70px;align-items:flex-start}
+.svc .left{flex:1;position:sticky;top:var(--sticky)}
+.svc .right{flex:1;display:flex;flex-direction:column;gap:20px}
+.card{background:var(--surface);border-radius:10px;padding:40px;display:flex;flex-direction:column;gap:50px;height:290px}
+.card .top{display:flex;justify-content:space-between}
+.card .icon{width:70px;height:70px;border-radius:35px;background:#fff;display:grid;place-items:center}
+.card .icon img{width:35px;height:35px;object-fit:contain}
+.card .icon svg{width:30px;height:30px;color:#000}
+.card p{color:var(--muted);max-width:370px;margin-top:20px}
+a.card h3{transition:color .7s var(--exp) 15ms}
+@media (hover:hover){a.card:hover h3{color:var(--accent)}}
+
+/* ---------- process ---------- */
+.proc{background:var(--dark);color:#fff;padding:140px 0}
+.proc .wrap{display:flex;flex-direction:column;gap:70px}
+.proc .shead{align-items:center;text-align:center}
+.proc .shead h2{max-width:700px}
+.plist{display:flex;flex-direction:column;gap:20px}
+.prow{position:sticky;top:var(--sticky);display:flex;justify-content:center}
+.prow:nth-child(1){z-index:1}.prow:nth-child(2){z-index:2}.prow:nth-child(3){z-index:3}
+.pcard{width:900px;height:470px;background:var(--dark-card);border-radius:10px;padding:40px;display:flex;gap:40px;align-items:center}
+.pcard .im{width:390px;height:390px;border-radius:10px;overflow:hidden;flex:none}
+.pcard .ct{width:390px;display:flex;flex-direction:column;gap:70px}
+.pcard .num{font:600 64px/68px "Inter Display";letter-spacing:-1.28px;color:var(--accent)}
+.pcard p{color:var(--muted-w);margin-top:20px}
+.prow:nth-child(2) .pcard p{max-width:290px}
+
+/* ---------- projects index (home) ---------- */
+.proj .wrap{display:flex;flex-direction:column;gap:70px}
+.plist2{display:flex;flex-direction:column;gap:20px}
+.prj{display:grid;grid-template-columns:120px 610px 220px 120px;column-gap:70px;background:var(--surface);border-radius:10px;padding:40px;height:110px;overflow:hidden}
+.prj .idx{color:var(--muted)}
+.prj h3{transition:color .7s var(--exp) 15ms}
+.prj .ds{color:var(--muted);max-width:370px;margin-top:20px;opacity:0;transition:opacity .7s var(--exp) 15ms}
+.prj .th{width:220px;height:135px;border-radius:10px;overflow:hidden;opacity:0;transition:opacity .7s var(--exp) 15ms}
+.prj .yr{text-align:right;white-space:nowrap}
+.prj .yr .gap{white-space:normal;text-align:center;justify-content:center}
+@media (hover:hover) and (min-width:810px){.prj:hover,.prj:focus-visible{height:215px}.prj:hover h3,.prj:focus-visible h3{color:var(--accent)}.prj:hover .ds,.prj:hover .th,.prj:focus-visible .ds,.prj:focus-visible .th{opacity:1}}
+/* keyboard users get the same reveal as hover */
+.prj:focus-visible{height:215px;outline-offset:2px}
+
+/* ---------- why ---------- */
+.why .wrap{display:flex;flex-direction:column;gap:70px}
+.why .grid{display:grid;grid-template-columns:1fr 1fr 420px;grid-template-rows:270px 270px;gap:20px}
+.why .c{border-radius:10px;padding:40px;display:flex;flex-direction:column;justify-content:space-between}
+.why .c.s{background:var(--surface)}
+.why .c.b{box-shadow:inset 0 0 0 1px var(--line)}
+.why .c.w2{grid-column:1/3}
+.why .img{grid-column:3;grid-row:1/3;border-radius:10px;overflow:hidden}
+.why .oi{width:70px;height:70px;border-radius:35px;background:var(--accent);display:grid;place-items:center;color:#fff;flex:none}
+.why .oi svg{width:32px;height:32px}
+.why .oi img{width:40px;height:40px;object-fit:contain}
+
+.why p{color:var(--muted);margin-top:20px}
+.why .n{font:600 64px/68px "Inter Display";letter-spacing:-1.28px}
+
+/* ---------- image band ---------- */
+.band{position:relative;height:720px}
+.band>img,.band>.scene,.band>.slot{position:absolute;inset:0}
+.band>.slot>span{top:40px;bottom:auto}
+.band .wrap{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:flex-end;padding-bottom:40px}
+.ceo h3{max-width:300px}
+.ceo{width:400px;background:#fff;border-radius:10px;padding:30px;display:flex;flex-direction:column;gap:20px}
+.ceo .who{display:flex;gap:10px;align-items:center}
+.ceo .who img,.ceo .who .av0{width:45px;height:45px;border-radius:23px;flex:none}
+.ceo .who small{display:block;color:var(--muted);font-size:16px;margin-top:5px}
+.av0{display:grid;place-items:center;background:var(--accent);color:#fff;font-weight:600}
+
+/* ---------- testimonial ---------- */
+.testi .wrap{display:flex;flex-direction:column;gap:70px}
+.testi .row2{display:grid;grid-template-columns:645px 1fr;gap:70px;height:645px}
+.testi .ph{border-radius:10px;overflow:hidden;position:relative}
+.testi .ph>*{position:absolute;inset:0;transition:opacity .5s var(--exp)}
+.testi .q{display:flex;flex-direction:column;justify-content:space-between}
+.testi .stars{color:var(--accent);margin-bottom:10px;min-height:24px}
+.testi .stars .st{display:flex;gap:5px}.testi .stars svg{width:24px;height:24px}
+.testi .stars .st-t{color:#000;font-weight:500;line-height:24px}
+.testi .src{color:var(--muted);margin-bottom:10px}
+.testi .src:empty{display:none}
+.testi .qbody{transition:opacity .5s var(--exp)}
+.testi .av{display:flex;gap:5px}
+.testi .av button{width:50px;height:50px;border-radius:25px;border:0;padding:0;cursor:pointer;overflow:hidden;opacity:.45;transition:opacity .4s var(--exp)}
+.testi .av button[aria-pressed="true"]{opacity:1}
+.testi .av img{width:50px;height:50px}
+.testi .bt{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.testi small{display:block;color:var(--muted);font-size:16px;margin-top:5px}
+/* HVAC: review platform bar (Google first). Built from the Arix tag + surface-card grammar. */
+.rbar{display:flex;gap:20px;flex-wrap:wrap}
+.rbar a{display:flex;flex-direction:column;gap:6px;background:var(--surface);border-radius:10px;padding:20px 24px;min-width:200px}
+.rbar b{font:600 26px/30px "Inter Display";letter-spacing:-.26px}
+.rbar span{color:var(--muted)}
+
+/* ---------- faq ---------- */
+.faq .wrap{display:flex;flex-direction:column;align-items:center;gap:70px}
+.faq .shead{align-items:center;text-align:center}
+.faq .shead h2{max-width:700px}
+.faq ul{list-style:none;width:1140px;max-width:100%;display:flex;flex-direction:column;gap:20px}
+.faq li{background:var(--surface);border-radius:10px}
+.faq li button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;padding:40px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.faq li button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:10px}
+.faq li h3{font:600 26px/30px "Inter Display";letter-spacing:-.26px}
+.faq .pm{flex:none;font:400 22px/22px "Inter Display";width:30px;text-align:center}
+.faq .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--exp)}
+.faq .ans>div{overflow:hidden}
+.faq .ans p{padding:0 40px 40px;color:var(--muted);max-width:900px}
+.faq li.open .ans{grid-template-rows:1fr}
+
+/* ---------- footer ---------- */
+footer{background:#000;color:var(--muted-w);padding:140px 0 30px}
+footer .wrap{display:flex;flex-direction:column}
+footer .top{display:flex;justify-content:space-between;min-height:210px;gap:40px}
+footer .cols{display:flex;gap:10px;padding-top:50px;min-width:0}
+footer .cols div{width:180px;display:flex;flex-direction:column;gap:10px}
+footer .cols div:last-child{width:250px}
+footer a:hover{color:#fff}
+footer .top .fi{width:330px;height:210px;border-radius:10px;overflow:hidden;flex:none}
+footer .word{margin-top:70px;height:429px;color:#fff}
+footer .word img{object-fit:contain}
+footer .word svg{width:100%;height:100%;display:block}
+.brand-masters footer .word{height:auto}
+footer .copy{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line-w);margin-top:20px;padding-top:20px}
+
+/* =================== inner pages (measured Arix /about-us, /projects, /projects/<slug>, /contact) =================== */
+.ihero{padding-top:260px}
+.ihero .tag{padding-left:0}
+/* inner-page H1 (measured 90/80, 700, -0.9, uppercase) */
+.ihero h1,.ab-top .l h1{font:700 90px/80px "Inter Display";letter-spacing:-.9px;text-transform:uppercase;max-width:860px;margin-top:20px}
+.js .ab-top h1 .w,.js .ihero h1 .w{display:inline-block;opacity:.001;transform:translateY(10px)}
+.ihero h1 .w{display:inline-block}
+
+/* about */
+.ab-top{display:grid;grid-template-columns:minmax(0,645px) minmax(0,645px);justify-content:space-between;column-gap:70px;padding-top:260px}
+.ab-top .l{display:flex;flex-direction:column}
+.ab-top .l h1{margin-top:20px;max-width:645px}
+.ab-top .l .btns{margin-top:auto}
+.ab-top .r{height:525px;border-radius:10px;overflow:hidden}
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:70px}
+.stats3>div{height:200px;background:var(--surface);border-radius:10px;padding:40px;display:flex;flex-direction:column;justify-content:space-between}
+.stats3 .n{font:600 64px/68px "Inter Display";letter-spacing:-1.28px}
+.stmt h2{max-width:900px;margin:0 auto;text-align:center}
+.img3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:70px}
+.img3>*{height:430px;border-radius:10px;overflow:hidden}
+.awards{background:var(--dark);color:#fff;padding:140px 0}
+.awards .shead{align-items:center;text-align:center}
+.alist{display:flex;flex-direction:column;gap:20px;margin-top:70px}
+.arow{background:var(--dark-card);border-radius:10px;padding:40px;min-height:150px}
+.arow .t{display:flex;justify-content:space-between;gap:10px}
+.arow .yr{width:120px;text-align:right;font-size:14px;line-height:16px;color:var(--muted-w);flex:none}
+.arow p{color:var(--muted-w);margin-top:20px}
+.team .shead{align-items:center;text-align:center}
+.team .shead h2{max-width:920px}
+.team3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:70px}
+.team3 .ph{height:526px;border-radius:10px;overflow:hidden}
+.team3 h3{margin-top:10px}
+.team3 p{color:var(--muted);margin-top:10px}
+
+/* projects list -> services list */
+.plist3{display:flex;flex-direction:column;gap:20px;margin-top:70px}
+.pbig{display:block;background:var(--surface);border-radius:10px;padding:40px}
+.pbig .im{height:783px;border-radius:10px;overflow:hidden}
+.pbig .meta{display:grid;grid-template-columns:120px 1fr 120px;gap:10px;margin-top:30px;align-items:center}
+.pbig .meta .idx{color:var(--muted)}
+.pbig .meta h3{text-align:center;transition:color .7s var(--exp) 15ms}
+.pbig .meta .yr{text-align:right}
+@media (hover:hover){.pbig:hover h3{color:var(--accent)}}
+
+/* project detail -> service page */
+.pd-hero{margin-top:70px;height:832px;border-radius:10px;overflow:hidden}
+.ov{display:flex;justify-content:space-between;gap:40px;margin-top:70px}
+.ov .l{max-width:650px}
+.ov .l h3{margin-top:20px}
+.ov .l p.more{color:var(--muted);margin-top:20px}
+.spec{width:350px;flex:none;display:flex;flex-direction:column;gap:20px;font-weight:500}
+.spec div{display:grid;grid-template-columns:75px 275px;align-items:start}
+.spec dt{color:var(--muted)}
+.spec.wide{width:470px}.spec.wide div{grid-template-columns:150px 320px}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:70px}
+.gal>*{height:600px;border-radius:10px;overflow:hidden}
+.gal>.w{grid-column:1/3}
+.more2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:70px}
+.more2 a .im{height:410px;border-radius:10px;overflow:hidden}
+.more2 a .t{display:flex;justify-content:space-between;margin-top:20px;gap:10px}
+.more2 a h3{transition:color .7s var(--exp) 15ms}
+@media (hover:hover){.more2 a:hover h3{color:var(--accent)}}
+/* HVAC: call/book block on every service page, in the Arix section-head grammar */
+.cta-row .shead .row{align-items:flex-end}
+
+/* contact */
+.ct-grid{display:grid;grid-template-columns:400px 1fr;column-gap:70px;margin-top:70px;align-items:end}
+.ct-grid .l .im{height:244px;border-radius:10px;overflow:hidden}
+.ct-grid .l h3{margin-top:20px}
+.ct-grid .l ul{list-style:none;margin-top:20px;display:flex;flex-direction:column;gap:10px;color:var(--muted)}
+.ct-grid .l ul a{color:#000;font-weight:500}
+.form{background:var(--surface);border-radius:10px;padding:40px;display:flex;flex-direction:column;gap:20px}
+.form label{display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:16px}
+.form input,.form textarea,.form select{background:#fff;border:0;border-radius:5px;padding:20px;font:500 16px/20px "Inter Display";letter-spacing:-.16px;width:100%}
+.form textarea{height:120px;resize:vertical}
+.form input::placeholder,.form textarea::placeholder{color:rgba(0,0,0,.4)}
+.form .note{font-size:14px;line-height:18px;color:var(--muted)}
+.form .status{font-weight:500}
+.form .status:empty{display:none}
+
+/* =================== responsive (Arix breakpoints: desktop ≥1200, tablet 810–1199, phone <810) =================== */
+@media (max-width:1199.98px){
+  .hero h1,.ihero h1,.ab-top .l h1{font-size:76px;line-height:68px;letter-spacing:-.76px}
+  h2,.fact .n,.stats3 .n,.pcard .num,.why .n{font-size:50px;line-height:54px;letter-spacing:-1px}
+  h3,.faq li h3{font-size:22px;line-height:26px;letter-spacing:-.22px}
+  .about .bottom{grid-template-columns:300px 1fr 1fr}
+  .prj{grid-template-columns:90px 1fr 220px 100px;column-gap:30px}
+  .pcard{width:100%}
+  .why .grid{grid-template-columns:1fr 1fr 300px}
+  .testi .row2{grid-template-columns:1fr 1fr;height:auto}.testi .ph{aspect-ratio:1}
+  .ab-top{grid-template-columns:1fr 1fr;column-gap:40px}
+  footer .cols div{width:auto;flex:1}footer .cols{flex:1;gap:30px}footer .top .fi{width:260px;height:166px}
+  .hero .row{flex-direction:column;align-items:flex-start;gap:30px}
+  .pbig .im{height:auto;aspect-ratio:1280/777}
+  .pd-hero{height:auto;aspect-ratio:1360/832}
+}
+@media (max-width:809.98px){
+  :root{--pad:20px;--gap-section:120px;--hdr:90px}
+  h2{font-size:36px;line-height:40px;letter-spacing:-.36px}
+  h3,.faq li h3{font-size:20px;line-height:24px;letter-spacing:-.2px}
+  .hdr .in{grid-template-columns:1fr auto}
+  .hdr .mail{display:none}
+  .logo{font-size:36px;line-height:34px}.logo svg{width:26px;height:30px}
+  .logo .mark{width:120px}
+  body.menu-open .logo{transform:none}
+  .hero{height:70vh;min-height:560px}
+  .hero>.slot>span{top:110px}
+  .hero .wrap{padding:20px}
+  .hero .row{flex-direction:column;align-items:flex-start;gap:30px}
+  .hero h1{font-size:34px;line-height:32px;letter-spacing:-.34px}
+  /* HVAC: Call + Book side by side on phones (short labels, same Arix button) */
+  .hero .btns{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:10px}
+  .hero .btn{padding-left:16px;gap:10px;justify-content:space-between}
+  .btn .tx .lg{display:none}.btn .tx .sh{display:inline}
+  .shead .row{flex-direction:column;align-items:flex-start;gap:30px}
+  .cta-row .shead .row{align-items:stretch}
+  .cta-row .shead .row .btns{flex-direction:column;flex-wrap:wrap;width:100%;gap:12px}
+  .cta-row .shead .row .btns .btn{width:100%;justify-content:space-between}
+  .about .wrap,.proj .wrap,.why .wrap,.testi .wrap,.faq .wrap,.proc .wrap{gap:50px}
+  .about .bottom{grid-template-columns:1fr;height:auto}
+  .fact{height:150px;flex:none;padding:20px}.fact .n{font-size:36px;line-height:40px;letter-spacing:-.36px}
+  .clip{height:400px}.js .clip{clip-path:none}
+  .svc .wrap{flex-direction:column;gap:50px}
+  .svc .left{position:static}
+  .card{height:auto;gap:50px;padding:20px}
+  .proc{padding:100px 0}
+  .prow{position:static}
+  .pcard{width:100%;height:auto;flex-direction:column;padding:20px;gap:20px;align-items:stretch}
+  .prow .pcard p{max-width:none}.pcard h3{max-width:280px}
+  .pcard .im{width:100%;height:auto;aspect-ratio:1}
+  .pcard .ct{width:auto;gap:20px;padding:0}
+  .pcard .num{font-size:36px;line-height:40px}
+  .prj{grid-template-columns:1fr auto;height:auto!important;padding:20px;row-gap:20px}
+  .prj .idx,.prj .ds{display:none}
+  .prj .th{grid-column:1/3;grid-row:2;width:100%;height:150px;opacity:1}
+  .prj .yr{grid-column:2;grid-row:1}
+  .prj h3{max-width:165px}
+  .why .grid{grid-template-columns:1fr;grid-template-rows:auto}
+  .why .c{min-height:0;gap:50px;padding:20px;justify-content:flex-start}.why .c.s{height:150px;justify-content:space-between}.why .c.w2,.why .img{grid-column:auto;grid-row:auto}
+  .why .img{height:440px}
+  .why .n{font-size:36px;line-height:40px}
+  .band{height:228px}.band .wrap{display:none}
+  .testi .row2{grid-template-columns:1fr;height:auto;gap:30px}.testi .ph{aspect-ratio:1}
+  .testi .bt{flex-direction:column;align-items:flex-start;gap:15px}
+  .testi .q{gap:30px}
+  .rbar{gap:10px}.rbar a{min-width:0;flex:1 1 100px;padding:16px}
+  .faq ul{width:100%}.faq li button{padding:20px}.faq .ans p{padding:0 20px 20px}
+  footer{padding:100px 0 30px}footer .top{flex-direction:column;height:auto;gap:40px}footer .cols{flex-direction:column;gap:40px;padding-top:0}footer .cols div{width:auto}
+  footer .top .fi{width:100%;height:auto;aspect-ratio:330/210}footer .word{height:auto;margin-top:70px}
+  footer .copy{flex-direction:column;gap:20px;margin-top:30px}
+  .menu nav a{font-size:40px;line-height:44px}
+  .menu .foot{flex-direction:column;align-items:flex-start;bottom:30px}
+  /* inner pages, phone (measured 390×844) */
+  .ihero{padding-top:160px}
+  .ihero h1,.ab-top .l h1{font-size:34px;line-height:32px;letter-spacing:-.34px}
+  .ab-top{grid-template-columns:1fr;padding-top:160px}
+  .ab-top .l .btns{margin-top:30px}
+  .ab-top .r{height:350px;margin-top:50px}
+  .stats3{grid-template-columns:1fr;margin-top:50px}
+  .stats3>div{height:120px;padding:20px}
+  .stats3 .n{font-size:36px;line-height:40px;letter-spacing:-.36px}
+  .stmt h2{text-align:left}
+  .img3{grid-template-columns:1fr;margin-top:50px}.img3>*{height:420px}
+  .awards{padding:100px 0}
+  .alist{margin-top:50px}
+  .arow{padding:20px;min-height:0}
+  .arow .t h3{max-width:180px}
+  .team3{grid-template-columns:1fr;margin-top:50px}.team3 .ph{height:418px}
+  .plist3{margin-top:50px}
+  .pbig{padding:20px}
+  .pbig .meta{grid-template-columns:1fr 120px;margin-top:30px}
+  .pbig .meta .idx{display:none}
+  .pbig .meta h3{text-align:left;max-width:180px}
+  .pd-hero{margin-top:50px;height:250px;aspect-ratio:auto}
+  .ov{flex-direction:column;margin-top:50px;gap:50px}
+  .spec,.spec.wide{width:100%}.spec div,.spec.wide div{grid-template-columns:120px 1fr}
+  .gal{grid-template-columns:1fr;margin-top:50px}.gal>*{height:250px}.gal>.w{grid-column:auto}
+  .more2{grid-template-columns:1fr;margin-top:50px}.more2 a .im{height:250px}
+  .ct-grid{grid-template-columns:1fr;margin-top:50px;row-gap:50px}
+  .ct-grid .l .im{height:213px}
+  .form{padding:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  .js .ap,.js .clip{opacity:1!important;transform:none!important;clip-path:none!important;transition:none!important}
+  .js .hero h1 .w,.js .ab-top h1 .w,.js .ihero h1 .w{opacity:1!important;transform:none!important}
+}
+.prj .th .scene>.ill{font-size:10px;line-height:12px;left:8px;bottom:6px}
+
+/* ---------- "Ask Masters" chat (HVAC: chat agent; not in Arix). Drawn with the site's own parts: the Arix button, Inter Display,
+   5px/10px radii, #f5f5f5 surfaces and the one accent. The button stays hidden on the first screen and while the menu is open. ---------- */
+.assist .assist-fab{position:fixed;right:var(--pad);bottom:30px;z-index:45;box-shadow:0 10px 30px rgba(0,0,0,.14);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .4s,transform .6s var(--ease-out)}
+.assist .assist-fab.show{opacity:1;transform:none;pointer-events:auto}
+.assist.open .assist-fab,body.menu-open .assist .assist-fab,.assist .assist-fab.yield{opacity:0;pointer-events:none}
+.assist-panel{position:fixed;right:var(--pad);bottom:30px;z-index:70;width:400px;height:min(640px,calc(100vh - 60px));height:min(640px,calc(100dvh - 60px));display:flex;flex-direction:column;background:#fff;color:#000;border-radius:10px;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.22);overflow:hidden}
+.assist-panel[hidden]{display:none}
+.assist-hd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:20px 20px 16px;border-bottom:1px solid var(--line)}
+.assist-hd .tag{font-size:14px;line-height:16px;justify-content:flex-start}
+.assist-hd .tag b{background:var(--line)}
+.assist-hd h2{margin-top:10px;font:600 26px/30px "Inter Display";letter-spacing:-.26px}
+.assist-hd p{margin-top:4px;font-size:14px;line-height:18px;color:var(--muted)}
+.assist-x{display:grid;place-items:center;width:40px;height:40px;flex:none;border:0;border-radius:50%;background:var(--surface);cursor:pointer}
+.assist-x svg{width:18px;height:18px}
+.assist-log{flex:1;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:10px;padding:16px 20px 8px}
+.assist-log .am{max-width:88%;padding:12px 14px;border-radius:10px;font:400 16px/22px "Inter Display";letter-spacing:-.16px}
+.assist-log .am p+p,.assist-log .am ul,.assist-log .am ol{margin-top:6px}
+.assist-log .am ul,.assist-log .am ol{padding-left:18px}
+.assist-log .am.bot{align-self:flex-start;background:var(--surface);border-bottom-left-radius:3px}
+.assist-log .am.user{align-self:flex-end;background:#000;color:#fff;border-bottom-right-radius:3px}
+.assist-log .am a{font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.assist-log .dots{display:inline-flex;gap:4px;padding:6px 0}
+.assist-log .dots i{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:assistDot 1s steps(10) infinite}
+.assist-log .dots i:nth-child(2){animation-delay:.15s}.assist-log .dots i:nth-child(3){animation-delay:.3s}
+@keyframes assistDot{0%,60%,100%{opacity:.25}30%{opacity:1}}
+.assist-chips{display:flex;flex-wrap:wrap;gap:6px;padding:4px 20px 12px}
+.assist-chips[hidden]{display:none}
+.assist-chips button{min-height:36px;padding:8px 12px;border:1px solid var(--line);border-radius:5px;background:#fff;font:500 14px/18px "Inter Display";cursor:pointer;transition:border-color .3s}
+@media (hover:hover){.assist-chips button:hover{border-color:rgba(0,0,0,.7)}}
+.assist-form{display:flex;align-items:flex-end;gap:8px;margin:0 20px;padding:6px 6px 6px 16px;border-radius:5px;background:var(--surface);border:1px solid transparent}
+.assist-form:focus-within{border-color:rgba(0,0,0,.7)}
+.assist-form textarea{flex:1;max-height:120px;padding:9px 0;border:0;outline:0;resize:none;background:none;font:500 16px/22px "Inter Display";letter-spacing:-.16px}
+.assist-form textarea::placeholder{color:rgba(0,0,0,.4)}
+.assist-form button{display:grid;place-items:center;width:40px;height:40px;flex:none;border:0;border-radius:3px;background:var(--accent);color:#fff;cursor:pointer;transition:opacity .2s}
+.assist-form button svg{width:18px;height:18px}
+.assist-form.busy button{opacity:.35;pointer-events:none}
+.assist-acts{display:flex;justify-content:space-between;gap:16px;padding:14px 20px 16px}
+.assist-acts a{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;line-height:18px}
+.assist-acts a:hover{text-decoration:underline}
+.assist-acts a svg{width:16px;height:16px;color:var(--accent)}
+@media (max-width:809.98px){
+  .assist .assist-fab{right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:52px;height:52px;padding:0;gap:0;justify-content:center;border-radius:50%;background:var(--accent);border-color:var(--accent);color:#fff}
+  .assist .assist-fab .tx,.assist .assist-fab .fill{display:none}
+  .assist .assist-fab .ic{background:none;width:100%;height:100%}
+  .assist .assist-fab .ic svg{width:22px;height:22px}
+  .assist-panel{inset:0;width:auto;height:auto;border-radius:0;border:0;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+  body.assist-on{overflow:hidden}
+}
